@@ -1,0 +1,168 @@
+
+
+igbo = {
+    "hello": "ndewo",
+    "water": "mmiri",
+    "food": "nri",
+    "house": "ulo",
+    "man": "nwoke",
+    "woman": "nwanyi",
+    "child": "nwa",
+    "sun": "anyanwu",
+    "moon": "onwa",
+    "love": "ihunanya",
+    "friend": "enyi",
+    "mother": "nne",
+    "father": "nna",
+    "book": "akwukwo",
+    "money": "ego",
+    "come": "bia",
+    "go": "gaa",
+    "eat": "rie",
+    "sleep": "rahura",
+    "thank you": "daalu",
+}
+
+yoruba = {
+    "hello": "bawo ni",
+    "water": "omi",
+    "food": "ounje",
+    "house": "ile",
+    "man": "okunrin",
+    "woman": "obinrin",
+    "child": "omo",
+    "sun": "oorun",
+    "moon": "osupa",
+    "love": "ife",
+    "friend": "ore",
+    "mother": "iya",
+    "father": "baba",
+    "book": "iwe",
+    "money": "owo",
+    "come": "wa",
+    "go": "lo",
+    "eat": "je",
+    "sleep": "sun",
+    "thank you": "e se",
+}
+
+# Gbagyi (Gbari) entries: verified/attested forms retained; unverified items marked None
+# so you can supply exact dialectal spellings without guessing.
+gbagyi = {
+    "hello": None,
+    "water": "nuwa",  # also written nunwa in some sources
+    "food": "nyagba",
+    "house": None,
+    "man": "zangbai",  # oza = person
+    "woman": "ikwoza",
+    "child": "ebi",  # bi also appears as small/child in wordlists
+    "sun": "mpyekwo",
+    "moon": None,
+    "love": None,
+    "friend": None,
+    "mother": None,
+    "father": None,
+    "book": None,
+    "money": "kudi",
+    "come": "be",
+    "go": None,
+    "eat": "gyi",
+    "sleep": None,
+    "thank you": "ma gode",  # singular; ya gode is used for plural
+}
+
+hausa = {
+    "hello": "sannu",
+    "water": "ruwa",
+    "food": "abinci",
+    "house": "gida",
+    "man": "namiji",
+    "woman": "mace",
+    "child": "yaro",
+    "sun": "rana",
+    "moon": "wata",
+    "love": "so",
+    "friend": "aboki",
+    "mother": "uwa",
+    "father": "uba",
+    "book": "littafi",
+    "money": "kudi",
+    "come": "zo",
+    "go": "tafi",
+    "eat": "ci",
+    "sleep": "barci",
+    "thank you": "na gode",
+}
+
+tiv = {
+    "hello": "m sugh u",
+    "water": "mngerem",
+    "food": "kwaghyan",
+    "house": "ya",
+    "man": "nomsoor",
+    "woman": "kwase",
+    "child": "wan",
+    "sun": "iyange",
+    "moon": "uwer",
+    "love": "dooshima",
+    "friend": "ijende",
+    "mother": "ngô",
+    "father": "ter",
+    "book": "takerada",
+    "money": "inyaregh",
+    "come": "va",
+    "go": "yem",
+    "eat": "ya",
+    "sleep": "yav",
+    "thank you": "m sugh u",
+}
+
+# ANSI color codes for terminal output
+RESET = "\033[0m"
+BOLD = "\033[1m"
+CYAN = "\033[96m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+
+LANGUAGE_COLORS = {
+    "Igbo": "\033[92m",  # Green
+    "Yoruba": "\033[94m",  # Blue
+    "Gbagyi": "\033[95m",  # Magenta
+    "Hausa": "\033[93m",  # Yellow
+    "Tiv": "\033[96m",  # Cyan
+}
+
+languages = {
+    "Igbo": igbo,
+    "Yoruba": yoruba,
+    "Gbagyi": gbagyi,
+    "Hausa": hausa,
+    "Tiv": tiv,
+}
+
+available_words = sorted({w for d in languages.values() for w in d})
+print(f"{BOLD}{CYAN}Available words:{RESET} {', '.join(available_words)}")
+print("-" * 55)
+
+while True:
+  word = (
+      input(
+          f"\n{BOLD}{YELLOW}Enter an English word to translate (or type 'exit'"
+          f" to quit): {RESET}"
+      )
+      .strip()
+      .lower()
+  )
+
+  if word == "exit":
+    print(f"{CYAN}Exiting translator. Goodbye!{RESET}")
+    break
+
+  if not any(word in lang_dict for lang_dict in languages.values()):
+    print(f"{RED}{BOLD}Error: '{word}' not found in the dictionary.{RESET}")
+  else:
+    print(f"\n{BOLD}Translations for '{word}':{RESET}")
+    for lang_name, lang_dict in languages.items():
+      color = LANGUAGE_COLORS.get(lang_name, RESET)
+      translation = lang_dict.get(word) or "[Unverified — update Gbagyi entry]"
+      print(f"  {color}{BOLD}{lang_name}:{RESET} {translation}")
